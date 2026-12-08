@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Palmeiras Campeão 2026",
+  title: "TabNews — Em Construção",
 };
 
 export default function RootLayout({ children }) {
