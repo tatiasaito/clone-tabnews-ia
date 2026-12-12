@@ -11,7 +11,8 @@ export default function Confete() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const atualizar = () => setTamanho({ width: window.innerWidth, height: window.innerHeight });
+    const atualizar = () =>
+      setTamanho({ width: window.innerWidth, height: window.innerHeight });
     atualizar();
     window.addEventListener("resize", atualizar);
     return () => window.removeEventListener("resize", atualizar);
@@ -19,5 +20,12 @@ export default function Confete() {
 
   if (!tamanho) return null;
 
-  return <Confetti width={tamanho.width} height={tamanho.height} recycle={false} numberOfPieces={400} />;
+  return (
+    <Confetti
+      width={tamanho.width}
+      height={tamanho.height}
+      recycle={false}
+      numberOfPieces={400}
+    />
+  );
 }
