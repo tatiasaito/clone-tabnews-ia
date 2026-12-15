@@ -17,6 +17,7 @@ O TabNews é uma comunidade brasileira de conteúdo sobre tecnologia e programa�
 - `npm run dev`: servidor de desenvolvimento na porta 3000
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm test`: faz o build, sobe o servidor, roda os testes com Vitest e desliga o servidor
 
 ## Convenções
 
