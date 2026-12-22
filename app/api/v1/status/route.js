@@ -3,10 +3,9 @@ import { query } from "@/infra/database";
 export async function GET() {
   const versao = await query("SHOW server_version;");
   const maxConexoes = await query("SHOW max_connections;");
-  const conexoesAbertas = await query({
-    text: "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  const conexoesAbertas = await query(
+    "SELECT count(*)::int AS total FROM pg_stat_activity WHERE datname = current_database();",
+  );
 
   return Response.json({
     updated_at: new Date().toISOString(),
