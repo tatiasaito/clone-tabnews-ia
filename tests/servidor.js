@@ -14,6 +14,9 @@ async function obterPortaLivre() {
 
 // Sobe o build de produção antes dos testes e o desliga no final.
 export default async function setup(project) {
+  // O banco local é o mesmo do desenvolvimento.
+  process.loadEnvFile(".env.development");
+
   const porta = await obterPortaLivre();
   const url = `http://localhost:${porta}`;
 
